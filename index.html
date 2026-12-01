@@ -1,0 +1,1917 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>캠퍼스 포켓몬 전국도감 (#0001 ~ #1025)</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #ef4444;
+      --primary-dark: #dc2626;
+      --accent: #3b82f6;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -4px rgba(15, 23, 42, 0.04);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+      color: #fff;
+      padding: 20px 16px 28px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 4px 20px rgba(185, 28, 28, 0.25);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .pokeball-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #fff 0%, #fff 46%, #1e293b 46%, #1e293b 54%, #f8fafc 54%, #f8fafc 100%);
+      border: 3px solid #1e293b;
+      position: relative;
+      flex-shrink: 0;
+      box-shadow: inset 0 -3px 6px rgba(0,0,0,0.15);
+    }
+
+    .pokeball-icon::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #fff;
+      border: 3px solid #1e293b;
+    }
+
+    .brand h1 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand p {
+      font-size: 0.82rem;
+      opacity: 0.9;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 11px 18px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-gacha {
+      background: #facc15;
+      color: #1e293b;
+      box-shadow: 0 4px 14px rgba(250, 204, 21, 0.45);
+      font-size: 1rem;
+      padding: 12px 22px;
+    }
+
+    .btn-gacha:hover {
+      background: #fde047;
+      transform: translateY(-1px);
+    }
+
+    .btn-reset {
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(4px);
+    }
+
+    .btn-reset:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px 60px;
+    }
+
+    /* Stats & Filter Panel */
+    .dashboard-bar {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .progress-wrap {
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ef4444, #f59e0b);
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    .search-filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 180px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+    }
+
+    .filter-toggle {
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .filter-toggle.active {
+      background: #1e293b;
+      color: #fff;
+      border-color: #1e293b;
+    }
+
+    /* Generation Tabs */
+    .gen-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: thin;
+    }
+
+    .gen-tab {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .gen-tab:hover {
+      border-color: #cbd5e1;
+      color: var(--text);
+    }
+
+    .gen-tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Pokedex Grid */
+    .pokedex-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .pokedex-grid {
+        grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+        gap: 14px;
+      }
+    }
+
+    .poke-card {
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 12px 10px;
+      text-align: center;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      position: relative;
+      user-select: none;
+    }
+
+    .poke-card.unlocked {
+      cursor: pointer;
+    }
+
+    .poke-card.unlocked:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+      border-color: #cbd5e1;
+    }
+
+    .poke-card.locked {
+      background: #f8fafc;
+      cursor: not-allowed;
+    }
+
+    .poke-num {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      text-align: left;
+      margin-bottom: 4px;
+    }
+
+    .poke-img-wrap {
+      width: 88px;
+      height: 88px;
+      margin: 0 auto 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .poke-img {
+      width: 82px;
+      height: 82px;
+      object-fit: contain;
+      transition: filter 0.3s ease, transform 0.3s ease;
+    }
+
+    /* 미획득 포켓몬 검은색 실루엣 처리 */
+    .poke-card.locked .poke-img {
+      filter: brightness(0) opacity(0.82);
+    }
+
+    .poke-name {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .poke-card.locked .poke-name {
+      color: #94a3b8;
+    }
+
+    .poke-types-mini {
+      display: flex;
+      justify-content: center;
+      gap: 4px;
+      margin-top: 6px;
+      min-height: 18px;
+    }
+
+    .type-dot {
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+      color: #fff;
+    }
+
+    /* Gacha Animation Overlay */
+    .gacha-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(6px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      color: #fff;
+      gap: 20px;
+    }
+
+    .gacha-overlay.show {
+      display: flex;
+    }
+
+    .gacha-ball {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #ef4444 0%, #ef4444 46%, #0f172a 46%, #0f172a 54%, #ffffff 54%, #ffffff 100%);
+      border: 5px solid #0f172a;
+      position: relative;
+      animation: wobble 0.65s ease-in-out infinite;
+      box-shadow: 0 0 35px rgba(250, 204, 21, 0.6);
+    }
+
+    .gacha-ball::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #fff;
+      border: 5px solid #0f172a;
+    }
+
+    @keyframes wobble {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      20% { transform: rotate(-18deg) scale(1.05); }
+      40% { transform: rotate(18deg) scale(1.05); }
+      60% { transform: rotate(-12deg) scale(1.02); }
+      80% { transform: rotate(12deg) scale(1.02); }
+    }
+
+    /* Result Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      z-index: 90;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--surface);
+      width: 100%;
+      max-width: 720px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 24px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+      position: relative;
+      animation: popUp 0.25s ease-out;
+    }
+
+    @keyframes popUp {
+      from { opacity: 0; transform: translateY(16px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-header {
+      padding: 24px 22px 20px;
+      color: #fff;
+      position: relative;
+      text-align: center;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(0, 0, 0, 0.22);
+      color: #fff;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .new-badge {
+      display: inline-block;
+      background: #facc15;
+      color: #1e293b;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .modal-hero-img {
+      width: 148px;
+      height: 148px;
+      object-fit: contain;
+      margin: 4px auto 8px;
+      filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.25));
+      display: block;
+    }
+
+    .modal-title {
+      font-size: 1.55rem;
+      font-weight: 800;
+    }
+
+    .modal-sub {
+      font-size: 0.85rem;
+      opacity: 0.92;
+      margin-top: 2px;
+    }
+
+    .type-badges {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .type-pill {
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      color: #fff;
+    }
+
+    .modal-body {
+      padding: 20px 22px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .section-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px 16px;
+    }
+
+    .section-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #1e293b;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .desc-text {
+      font-size: 0.9rem;
+      color: #334155;
+      line-height: 1.6;
+    }
+
+    /* Moves */
+    .moves-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .move-chip {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    /* Evolution Chain & Special Evolutions */
+    .evo-chain {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .evo-node {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 10px;
+      text-align: center;
+      min-width: 96px;
+      max-width: 128px;
+    }
+
+    .evo-node.current {
+      border: 2px solid var(--primary);
+      background: #fef2f2;
+    }
+
+    .evo-node.special-form {
+      border: 2px solid #8b5cf6;
+      background: linear-gradient(180deg, #faf5ff 0%, #ffffff 100%);
+    }
+
+    .evo-node.gmax-form {
+      border: 2px solid #ec4899;
+      background: linear-gradient(180deg, #fdf2f8 0%, #ffffff 100%);
+    }
+
+    .evo-node.regional-form {
+      border: 2px solid #0ea5e9;
+      background: linear-gradient(180deg, #f0f9ff 0%, #ffffff 100%);
+    }
+
+    .evo-node.tera-form {
+      border: 2px solid #f59e0b;
+      background: linear-gradient(180deg, #fffbeb 0%, #ffffff 100%);
+    }
+
+    .evo-node.legend-form {
+      border: 2px solid #10b981;
+      background: linear-gradient(180deg, #ecfdf5 0%, #ffffff 100%);
+    }
+
+    .evo-node img {
+      width: 68px;
+      height: 68px;
+      object-fit: contain;
+    }
+
+    .evo-node .evo-name {
+      font-size: 0.78rem;
+      font-weight: 800;
+      margin-top: 4px;
+      line-height: 1.25;
+      word-break: keep-all;
+    }
+
+    .evo-node .evo-stage {
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .evo-node.special-form .evo-stage {
+      color: #7c3aed;
+    }
+
+    .evo-node.gmax-form .evo-stage {
+      color: #db2777;
+    }
+
+    .evo-node.regional-form .evo-stage {
+      color: #0284c7;
+    }
+
+    .evo-node.tera-form .evo-stage {
+      color: #d97706;
+    }
+
+    .evo-node.legend-form .evo-stage {
+      color: #059669;
+    }
+
+    .evo-arrow {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    .special-evo-section {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed #cbd5e1;
+    }
+
+    .special-evo-subtitle {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #6d28d9;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .special-evo-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    /* Type Matchups & Counters */
+    .matchup-row {
+      margin-bottom: 10px;
+    }
+
+    .matchup-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .matchup-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .counter-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .counter-card {
+      background: #fff;
+      border: 1px solid #fecaca;
+      border-radius: 14px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .counter-card img {
+      width: 64px;
+      height: 64px;
+      object-fit: contain;
+    }
+
+    .counter-card .c-name {
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .counter-card .c-type {
+      font-size: 0.68rem;
+      color: #dc2626;
+      font-weight: 700;
+    }
+
+    .modal-footer-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .modal-footer-actions .btn {
+      flex: 1;
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 48px 16px;
+      color: var(--text-muted);
+      font-weight: 600;
+      grid-column: 1 / -1;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="pokeball-icon" aria-hidden="true"></div>
+        <div>
+          <h1>캠퍼스 포켓몬 도감</h1>
+          <p>1~9세대 전국도감 (#0001~#1025) · 메가진화 · 거다이맥스 · 테라스탈 · 특수폼 지원</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="btnGacha" class="btn btn-gacha" type="button">
+          <span>🎲 포켓몬 뽑기</span>
+        </button>
+        <button id="btnReset" class="btn btn-reset" type="button">
+          <span>🔄 다시 시작하기</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="dashboard-bar">
+      <div class="stats-row">
+        <div class="progress-wrap">
+          <div class="progress-label">
+            <span>내 도감 완성도</span>
+            <span id="progressText">0 / 1025 (0.0%)</span>
+          </div>
+          <div class="progress-bar">
+            <div id="progressFill" class="progress-fill"></div>
+          </div>
+        </div>
+        <div class="search-filter-row">
+          <input id="searchInput" class="search-input" type="text" placeholder="도감 번호 또는 이름 검색..." />
+          <button id="btnOnlyUnlocked" class="filter-toggle" type="button">획득만 보기</button>
+        </div>
+      </div>
+
+      <div id="genTabs" class="gen-tabs">
+        <button class="gen-tab active" data-gen="all">전체 (1~9세대)</button>
+        <button class="gen-tab" data-gen="1">1세대 관동 (#1~151)</button>
+        <button class="gen-tab" data-gen="2">2세대 성도 (#152~251)</button>
+        <button class="gen-tab" data-gen="3">3세대 호연 (#252~386)</button>
+        <button class="gen-tab" data-gen="4">4세대 신오 (#387~493)</button>
+        <button class="gen-tab" data-gen="5">5세대 하나 (#494~649)</button>
+        <button class="gen-tab" data-gen="6">6세대 칼로스 (#650~721)</button>
+        <button class="gen-tab" data-gen="7">7세대 알로라 (#722~809)</button>
+        <button class="gen-tab" data-gen="8">8세대 가라르 (#810~905)</button>
+        <button class="gen-tab" data-gen="9">9세대 팔데아 (#906~1025)</button>
+      </div>
+    </section>
+
+    <section id="pokedexGrid" class="pokedex-grid" aria-live="polite"></section>
+  </main>
+
+  <!-- 뽑기 연출 오버레이 -->
+  <div id="gachaOverlay" class="gacha-overlay">
+    <div class="gacha-ball"></div>
+    <div style="font-size: 1.15rem; font-weight: 800;">야생의 포켓몬을 탐색하는 중...</div>
+  </div>
+
+  <!-- 상세 결과 모달 -->
+  <div id="resultModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div id="modalHeader" class="modal-header">
+        <button id="modalClose" class="modal-close" type="button" aria-label="닫기">✕</button>
+        <div id="newBadge" class="new-badge" style="display:none;">NEW! 도감 등록 완료</div>
+        <img id="modalImg" class="modal-hero-img" src="" alt="포켓몬 이미지" />
+        <div id="modalTitle" class="modal-title">#0001 이상해씨</div>
+        <div id="modalSub" class="modal-sub">1세대 관동지방 · 씨앗포켓몬</div>
+        <div id="modalTypes" class="type-badges"></div>
+      </div>
+
+      <div class="modal-body">
+        <!-- 유형 설명 -->
+        <div class="section-box">
+          <div class="section-title">📖 포켓몬 유형 & 특징 설명</div>
+          <p id="modalDesc" class="desc-text"></p>
+        </div>
+
+        <!-- 대표 기술 -->
+        <div class="section-box">
+          <div class="section-title">⚔️ 주요 배틀 기술</div>
+          <div id="modalMoves" class="moves-grid"></div>
+        </div>
+
+        <!-- 진화 경로 이미지 (메가진화 / 원시회귀 / 거다이맥스 / 테라스탈 / 전설·환상 특수폼 / 분기진화 포함) -->
+        <div class="section-box">
+          <div class="section-title">🧬 진화 경로 및 특수 폼 모습</div>
+          <div id="modalEvo" class="evo-chain"></div>
+          <div id="modalSpecialEvo" class="special-evo-section" style="display:none;"></div>
+        </div>
+
+        <!-- 상성 및 상대하기 힘든 타입 & 천적 포켓몬 -->
+        <div class="section-box">
+          <div class="section-title">🛡️ 타입 상성 & 상대하기 힘든 천적</div>
+          <div class="matchup-row">
+            <div class="matchup-label">유리하게 공격할 수 있는 타입 (효과 굉장!)</div>
+            <div id="modalStrong" class="chip-list"></div>
+          </div>
+          <div class="matchup-row">
+            <div class="matchup-label">상대하기 힘든 약점 타입 (주의 필요!)</div>
+            <div id="modalWeak" class="chip-list"></div>
+          </div>
+          <div class="matchup-row" style="margin-top: 12px;">
+            <div class="matchup-label">⚠️ 특히 상대하기 힘든 천적 포켓몬</div>
+            <div id="modalCounters" class="counter-grid"></div>
+          </div>
+        </div>
+
+        <div class="modal-footer-actions">
+          <button id="btnDrawAgain" class="btn btn-gacha" type="button">🎲 한 번 더 뽑기</button>
+          <button id="btnConfirmClose" class="btn btn-secondary" type="button">도감으로 돌아가기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const TOTAL_POKEMON = 1025;
+    const STORAGE_KEY = "campus_pokedex_unlocked_v1";
+
+    const TYPE_INFO = {
+      normal:   { name: "노말",   color: "#94a3b8", strong: [], weak: ["fighting"], moves: ["전광석화", "누르기", "파괴광선", "신속"] },
+      fire:     { name: "불꽃",   color: "#f97316", strong: ["grass", "ice", "bug", "steel"], weak: ["water", "ground", "rock"], moves: ["화염방사", "불대문자", "플레어드라이브", "니트로차지"] },
+      water:    { name: "물",     color: "#3b82f6", strong: ["fire", "ground", "rock"], weak: ["electric", "grass"], moves: ["하이드로펌프", "파도타기", "아쿠아제트", "열탕"] },
+      grass:    { name: "풀",     color: "#22c55e", strong: ["water", "ground", "rock"], weak: ["fire", "ice", "poison", "flying", "bug"], moves: ["리프블레이드", "에너지볼", "솔라빔", "기가드레인"] },
+      electric: { name: "전기",   color: "#eab308", strong: ["water", "flying"], weak: ["ground"], moves: ["10만볼트", "번개", "볼트체인지", "와일드볼트"] },
+      ice:      { name: "얼음",   color: "#06b6d4", strong: ["grass", "ground", "flying", "dragon"], weak: ["fire", "fighting", "rock", "steel"], moves: ["냉동빔", "눈보라", "얼음뭉치", "고드름침"] },
+      fighting: { name: "격투",   color: "#dc2626", strong: ["normal", "ice", "rock", "dark", "steel"], weak: ["flying", "psychic", "fairy"], moves: ["인파이트", "파동탄", "마하펀치", "드레인펀치"] },
+      poison:   { name: "독",     color: "#9333ea", strong: ["grass", "fairy"], weak: ["ground", "psychic"], moves: ["오물폭탄", "더스트슈트", "독찌르기", "베놈쇼크"] },
+      ground:   { name: "땅",     color: "#ca8a04", strong: ["fire", "electric", "poison", "rock", "steel"], weak: ["water", "grass", "ice"], moves: ["지진", "대지의힘", "스톤에지", "분함의발구르기"] },
+      flying:   { name: "비행",   color: "#6366f1", strong: ["grass", "fighting", "bug"], weak: ["electric", "ice", "rock"], moves: ["브레이브버드", "폭풍", "에어슬래시", "제비반환"] },
+      psychic:  { name: "에스퍼", color: "#ec4899", strong: ["fighting", "poison"], weak: ["bug", "ghost", "dark"], moves: ["사이코키네시스", "사이코쇼크", "미래예지", "사념의박치기"] },
+      bug:      { name: "벌레",   color: "#84cc16", strong: ["grass", "psychic", "dark"], weak: ["fire", "flying", "rock"], moves: ["시저크로스", "벌레의야단법석", "유턴", "메가폰"] },
+      rock:     { name: "바위",   color: "#78716c", strong: ["fire", "ice", "flying", "bug"], weak: ["water", "grass", "fighting", "ground", "steel"], moves: ["스톤에지", "스톤샤워", "록블라스트", "파워젬"] },
+      ghost:    { name: "고스트", color: "#6d28d9", strong: ["psychic", "ghost"], weak: ["ghost", "dark"], moves: ["섀도볼", "섀도클로", "야습", "병상첨병"] },
+      dragon:   { name: "드래곤", color: "#4f46e5", strong: ["dragon"], weak: ["ice", "dragon", "fairy"], moves: ["용성군", "역린", "드래곤클로", "용의파동"] },
+      dark:     { name: "악",     color: "#334155", strong: ["psychic", "ghost"], weak: ["fighting", "bug", "fairy"], moves: ["악의파동", "깨물어부수기", "기습", "탁쳐서떨구기"] },
+      steel:    { name: "강철",   color: "#64748b", strong: ["ice", "rock", "fairy"], weak: ["fire", "fighting", "ground"], moves: ["러스터캐논", "아이언헤드", "불릿펀치", "코멧펀치"] },
+      fairy:    { name: "페어리", color: "#f472b6", strong: ["fighting", "dragon", "dark"], weak: ["poison", "steel"], moves: ["문포스", "매지컬샤인", "치근거리기", "드레인키스"] }
+    };
+
+    const TYPE_KEYS = Object.keys(TYPE_INFO);
+
+    const TYPE_CHAMPIONS = {
+      normal:   [143, 242, 486],
+      fire:     [6, 257, 815],
+      water:    [9, 130, 658],
+      grass:    [3, 254, 812],
+      electric: [25, 135, 466],
+      ice:      [131, 461, 471],
+      fighting: [68, 448, 892],
+      poison:   [94, 169, 980],
+      ground:   [445, 530, 901],
+      flying:   [18, 149, 823],
+      psychic:  [65, 150, 282],
+      bug:      [123, 212, 637],
+      rock:     [248, 464, 745],
+      ghost:    [94, 609, 887],
+      dragon:   [149, 373, 445],
+      dark:     [197, 248, 983],
+      steel:    [212, 376, 888],
+      fairy:    [282, 700, 959]
+    };
+
+    const FAMOUS_NAMES = {
+      1:"이상해씨",2:"이상해풀",3:"이상해꽃",4:"파이리",5:"리자드",6:"리자몽",7:"꼬부기",8:"어니부기",9:"거북왕",
+      10:"캐터피",11:"단데기",12:"버터플",13:"뿔충이",14:"딱충이",15:"독침붕",16:"구구",17:"피죤",18:"피죤투",
+      25:"피카츄",26:"라이츄",27:"모래두지",28:"고지",37:"식스테일",38:"나인테일",39:"푸린",40:"푸크린",
+      43:"뚜벅쵸",44:"냄새꼬",45:"라플레시아",52:"나옹",53:"페르시온",54:"고라파덕",55:"골덕",
+      58:"가디",59:"윈디",60:"발챙이",61:"슈륙챙이",62:"강챙이",63:"케이시",64:"윤겔라",65:"후딘",
+      66:"알통몬",67:"근육몬",68:"괴력몬",74:"꼬마돌",75:"데구리",76:"딱구리",77:"포니타",78:"날쌩마",
+      79:"야돈",80:"야도란",83:"파오리",88:"질퍽이",89:"질뻐기",92:"고오스",93:"고우스트",94:"팬텀",
+      95:"롱스톤",98:"크랩",99:"킹크랩",100:"찌리리공",101:"붐볼",103:"나시",104:"탕구리",105:"텅구리",
+      110:"또도가스",113:"럭키",115:"캥카",122:"마임맨",123:"스라크",127:"쁘사이저",
+      129:"잉어킹",130:"갸라도스",131:"라프라스",132:"메타몽",133:"이브이",134:"샤미드",135:"쥬피썬더",136:"부스터",
+      142:"프테라",143:"잠만보",144:"프리져",145:"썬더",146:"파이어",147:"미뇽",148:"신뇽",149:"망나뇽",150:"뮤츠",151:"뮤",
+      152:"치코리타",153:"베이리프",154:"메가니움",155:"브케인",156:"마그케인",157:"블레이범",
+      158:"리아코",159:"엘리게이",160:"장크로다일",172:"피츄",175:"토게피",176:"토게틱",
+      181:"전룡",182:"아르코",186:"왕구리",194:"우파",195:"누오",196:"에브이",197:"블래키",199:"야도킹",
+      208:"강철톤",211:"침바루",212:"핫삼",214:"헤라크로스",215:"포푸니",222:"코산호",229:"헬가",
+      242:"해피너스",246:"애버라스",247:"데기라스",248:"마기라스",249:"루기아",250:"칠색조",251:"세레비",
+      252:"나무지기",253:"나무돌이",254:"나무킹",255:"아차모",256:"영치코",257:"번치코",
+      258:"물짱이",259:"늪짱이",260:"대짱이",263:"지그제구리",264:"직구리",280:"랄토스",281:"킬리아",282:"가디안",
+      302:"깜까미",303:"입치트",306:"보스로라",310:"썬더볼트",334:"파비코리",354:"다크펫",359:"앱솔",
+      361:"눈꼬마",362:"얼음귀신",371:"아공이",372:"쉘곤",373:"보만다",374:"메탕",375:"메탕구",376:"메타그로스",
+      380:"라티아스",381:"라티오스",382:"가이오가",383:"그란돈",384:"레쿠쟈",385:"지라치",386:"테오키스",
+      387:"모부기",388:"수풀부기",389:"토대부기",390:"불꽃숭이",391:"파이숭이",392:"초염몽",
+      393:"팽도리",394:"팽태자",395:"엠페르트",428:"이어롭",443:"딥상어동",444:"한바이트",445:"한카리아스",
+      447:"리오르",448:"루카리오",460:"눈설왕",461:"포푸니라",468:"토게키스",470:"리피아",471:"글레이시아",
+      475:"엘레이드",478:"눈여아",479:"로토무",483:"디아루가",484:"펄기아",487:"기라티나",492:"쉐이미",493:"아르세우스",
+      495:"주리비얀",496:"샤비",497:"샤로다",498:"뚜꾸리",499:"차오꿀",500:"염무왕",
+      501:"수댕이",502:"쌍검자비",503:"대검귀",531:"다부니",549:"드레디어",554:"달막화",555:"불비달마",
+      562:"데스마스",563:"데스니칸",568:"깨봉이",569:"더스트나",570:"조로아",571:"조로아크",607:"불켜미",608:"램프라",609:"샹델라",
+      618:"메더",628:"워글",633:"모노두",634:"디헤드",635:"삼삼드래",641:"토네로스",642:"볼트로스",643:"레시라무",644:"제크로무",645:"랜드로스",646:"큐레무",647:"케르디오",648:"메로엣타",
+      650:"도치마론",651:"도치보구",652:"브리가론",653:"푸호꼬",654:"테르나",655:"마폭시",
+      656:"개구마르",657:"개굴반장",658:"개굴닌자",700:"님피아",704:"미끄메라",705:"미끄네일",706:"미끄래곤",713:"크레베이스",
+      716:"제르네아스",717:"이벨타르",718:"지가르데",719:"디안시",720:"후파",
+      722:"나몰빼미",723:"빼미스로우",724:"모크나이퍼",725:"냐오불",726:"냐오히트",727:"어흥염",
+      728:"누리공",729:"키요공",730:"누리레느",744:"암멍이",745:"루가루암",746:"약어리",
+      772:"타입:널",773:"실버디",778:"따라큐",791:"솔가레오",792:"루나아라",800:"네크로즈마",809:"멜메탈",
+      810:"흥나숭",811:"채키몽",812:"고릴타",813:"염버니",814:"래비풋",815:"에이스번",
+      816:"울머기",817:"누겔레온",818:"인텔리레온",821:"파라꼬",822:"파크로우",823:"아머까오",
+      824:"두루지벌레",825:"레돔벌레",826:"이올브",833:"깨물부기",834:"갈가부기",837:"탄동",838:"탄차곤",839:"석탄산",
+      840:"과사삭벌레",841:"애프룡",842:"단지래플",843:"모래뱀",844:"사다이사",848:"일레즌",849:"스트린더",
+      850:"태우지네",851:"다태우지네",856:"몸지브림",857:"손지브림",858:"브리무음",859:"메롱꿍",860:"쏘겨모",861:"오롱털",
+      862:"가로막구리",863:"나이킹",864:"산호르곤",865:"창파나이트",866:"마임꽁꽁",867:"데스판",
+      868:"마빌크",869:"마휘핑",875:"빙큐보",877:"모르페코",878:"끼리동",879:"대왕끼리동",884:"두랄루돈",
+      885:"드라꼰",886:"드래런치",887:"드래펄트",888:"자시안",889:"자마젠타",890:"무한다이노",892:"우라오스",898:"버드렉스",
+      900:"사마자르",901:"다투곰",903:"포푸니크",904:"장침바루",905:"러브로스",
+      906:"나오하",907:"나로테",908:"마스카나",909:"뜨아거",910:"악뜨거",911:"라우드본",
+      912:"꾸왁스",913:"아꾸왁",914:"웨이니발",921:"빠모",922:"빠모트",923:"빠르모트",
+      935:"카르본",936:"카디나르마",937:"파라블레이즈",957:"어리짱",958:"벼리짱",959:"두드리짱",
+      964:"돌핀맨",980:"토오",996:"드니차",997:"드니꽁",998:"드닐레이브",
+      1007:"코라이돈",1008:"미라이돈",1011:"과미르",1017:"오거폰",1018:"브리두라스",1019:"과미드라",1024:"테라파고스"
+    };
+
+    const GEN_RANGES = [
+      { gen: 1, name: "1세대 관동지방", start: 1, end: 151 },
+      { gen: 2, name: "2세대 성도지방", start: 152, end: 251 },
+      { gen: 3, name: "3세대 호연지방", start: 252, end: 386 },
+      { gen: 4, name: "4세대 신오지방", start: 387, end: 493 },
+      { gen: 5, name: "5세대 하나지방", start: 494, end: 649 },
+      { gen: 6, name: "6세대 칼로스지방", start: 650, end: 721 },
+      { gen: 7, name: "7세대 알로라지방", start: 722, end: 809 },
+      { gen: 8, name: "8세대 가라르지방", start: 810, end: 905 },
+      { gen: 9, name: "9세대 팔데아지방", start: 906, end: 1025 }
+    ];
+
+    const FAMOUS_TYPES = {
+      1:["grass","poison"],2:["grass","poison"],3:["grass","poison"],
+      4:["fire"],5:["fire"],6:["fire","flying"],
+      7:["water"],8:["water"],9:["water"],
+      25:["electric"],26:["electric"],172:["electric"],
+      92:["ghost","poison"],93:["ghost","poison"],94:["ghost","poison"],
+      129:["water"],130:["water","flying"],131:["water","ice"],133:["normal"],
+      134:["water"],135:["electric"],136:["fire"],196:["psychic"],197:["dark"],470:["grass"],471:["ice"],700:["fairy"],
+      143:["normal"],147:["dragon"],148:["dragon"],149:["dragon","flying"],150:["psychic"],151:["psychic"],
+      246:["rock","ground"],247:["rock","ground"],248:["rock","dark"],
+      280:["psychic","fairy"],281:["psychic","fairy"],282:["psychic","fairy"],475:["psychic","fighting"],
+      374:["steel","psychic"],375:["steel","psychic"],376:["steel","psychic"],
+      382:["water"],383:["ground"],384:["dragon","flying"],
+      443:["dragon","ground"],444:["dragon","ground"],445:["dragon","ground"],
+      447:["fighting"],448:["fighting","steel"],
+      483:["steel","dragon"],484:["water","dragon"],487:["ghost","dragon"],493:["normal"],
+      643:["dragon","fire"],644:["dragon","electric"],646:["dragon","ice"],
+      656:["water"],657:["water"],658:["water","dark"],
+      718:["dragon","ground"],773:["normal"],778:["ghost","fairy"],
+      800:["psychic"],884:["steel","dragon"],1018:["steel","dragon"],
+      885:["dragon","ghost"],886:["dragon","ghost"],887:["dragon","ghost"],
+      888:["fairy"],889:["fighting"],890:["poison","dragon"],892:["fighting","dark"],898:["psychic","grass"],
+      906:["grass"],907:["grass"],908:["grass","dark"],
+      909:["fire"],910:["fire"],911:["fire","ghost"],
+      912:["water"],913:["water"],914:["water","fighting"],
+      957:["fairy","steel"],958:["fairy","steel"],959:["fairy","steel"],
+      964:["water"],1007:["fighting","dragon"],1008:["electric","dragon"],1017:["grass"],1024:["normal"]
+    };
+
+    // 기본 진화 계통
+    const EVO_CHAINS = [
+      [1,2,3],[4,5,6],[7,8,9],[10,11,12],[13,14,15],[16,17,18],[172,25,26],[27,28],[37,38],[39,40],
+      [43,44,45],[52,53],[54,55],[58,59],[60,61,62],[63,64,65],[66,67,68],[74,75,76],[77,78],[79,80],
+      [88,89],[92,93,94],[95,208],[98,99],[100,101],[104,105],[113,242],[123,212],[129,130],
+      [133,134],[133,135],[133,136],[133,196],[133,197],[133,470],[133,471],[133,700],
+      [147,148,149],[152,153,154],[155,156,157],[158,159,160],[175,176,468],[194,195],[215,461],[246,247,248],
+      [252,253,254],[255,256,257],[258,259,260],[263,264,862],[280,281,282],[361,362],[371,372,373],[374,375,376],
+      [387,388,389],[390,391,392],[393,394,395],[443,444,445],[447,448],
+      [495,496,497],[498,499,500],[501,502,503],[554,555],[562,563],[568,569],[570,571],[607,608,609],[633,634,635],
+      [650,651,652],[653,654,655],[656,657,658],[704,705,706],
+      [722,723,724],[725,726,727],[728,729,730],[744,745],[772,773],
+      [810,811,812],[813,814,815],[816,817,818],[821,822,823],[824,825,826],[833,834],[837,838,839],
+      [840,841],[843,844],[848,849],[850,851],[856,857,858],[859,860,861],[868,869],[878,879],[884,1018],[885,886,887],
+      [906,907,908],[909,910,911],[912,913,914],[921,922,923],[935,936],[935,937],[957,958,959],[996,997,998]
+    ];
+
+    const EVO_MAP = {};
+    EVO_CHAINS.forEach(chain => {
+      chain.forEach(id => {
+        if (!EVO_MAP[id]) EVO_MAP[id] = chain;
+      });
+    });
+
+    // 도감(1~1025)에는 넣지 않고, 상세 화면의 '진화 경로 및 특수 폼'에서만 확인할 수 있는 전체 특수 진화·폼 체인지 데이터
+    // kind:
+    //  - "special-form": 메가진화 / 원시회귀 / 울트라버스트 / 합체 / 유대변화 (보라색)
+    //  - "gmax-form": 거다이맥스 (분홍색)
+    //  - "regional-form": 리전 폼 / 리전 진화 / 진화의 돌·아이템 분기 진화 (하늘색)
+    //  - "tera-form": 테라스탈 폼 / 가면 폼 (금색/호박색)
+    //  - "legend-form": 오리진 폼 / 검왕·방패왕 / 체인지 폼 / 아르세우스·실버디 폼 (에메랄드색)
+    const SPECIAL_EVOLUTIONS = {
+      // 1세대 메가진화 & 거다이맥스 & 리전폼
+      venusaur_sp:   { groupIds: [1,2,3], items: [
+        { spriteId: 10033, label: "메가진화", name: "메가이상해꽃", kind: "special-form" },
+        { spriteId: 10195, label: "거다이맥스", name: "거다이맥스 이상해꽃", kind: "gmax-form" }
+      ]},
+      charizard_sp:  { groupIds: [4,5,6], items: [
+        { spriteId: 10034, label: "메가진화 X", name: "메가리자몽X", kind: "special-form" },
+        { spriteId: 10035, label: "메가진화 Y", name: "메가리자몽Y", kind: "special-form" },
+        { spriteId: 10196, label: "거다이맥스", name: "거다이맥스 리자몽", kind: "gmax-form" }
+      ]},
+      blastoise_sp:  { groupIds: [7,8,9], items: [
+        { spriteId: 10036, label: "메가진화", name: "메가거북왕", kind: "special-form" },
+        { spriteId: 10197, label: "거다이맥스", name: "거다이맥스 거북왕", kind: "gmax-form" }
+      ]},
+      butterfree_sp: { groupIds: [10,11,12], items: [
+        { spriteId: 10198, label: "거다이맥스", name: "거다이맥스 버터플", kind: "gmax-form" }
+      ]},
+      beedrill_sp:   { groupIds: [13,14,15], items: [
+        { spriteId: 10090, label: "메가진화", name: "메가독침붕", kind: "special-form" }
+      ]},
+      pidgeot_sp:    { groupIds: [16,17,18], items: [
+        { spriteId: 10073, label: "메가진화", name: "메가피죤투", kind: "special-form" }
+      ]},
+      pikachu_sp:    { groupIds: [172,25,26], items: [
+        { spriteId: 10100, label: "알로라 리전", name: "알로라 라이츄", kind: "regional-form" },
+        { spriteId: 10199, label: "거다이맥스", name: "거다이맥스 피카츄", kind: "gmax-form" }
+      ]},
+      sandslash_sp:  { groupIds: [27,28], items: [
+        { spriteId: 10102, label: "알로라 리전", name: "알로라 고지", kind: "regional-form" }
+      ]},
+      ninetales_sp:  { groupIds: [37,38], items: [
+        { spriteId: 10104, label: "알로라 리전", name: "알로라 나인테일", kind: "regional-form" }
+      ]},
+      oddish_sp:     { groupIds: [43,44,45,182], items: [
+        { spriteId: 182, label: "태양의돌 분기", name: "아르코", kind: "regional-form" }
+      ]},
+      meowth_sp:     { groupIds: [52,53,863], items: [
+        { spriteId: 10108, label: "알로라 리전", name: "알로라 페르시온", kind: "regional-form" },
+        { spriteId: 863,   label: "가라르 진화", name: "나이킹", kind: "regional-form" },
+        { spriteId: 10200, label: "거다이맥스", name: "거다이맥스 나옹", kind: "gmax-form" }
+      ]},
+      arcanine_sp:   { groupIds: [58,59], items: [
+        { spriteId: 10230, label: "히스이 리전", name: "히스이 윈디", kind: "regional-form" }
+      ]},
+      poli_sp:       { groupIds: [60,61,62,186], items: [
+        { spriteId: 186, label: "왕의징표석 분기", name: "왕구리", kind: "regional-form" }
+      ]},
+      alakazam_sp:   { groupIds: [63,64,65], items: [
+        { spriteId: 10037, label: "메가진화", name: "메가후딘", kind: "special-form" }
+      ]},
+      machamp_sp:    { groupIds: [66,67,68], items: [
+        { spriteId: 10201, label: "거다이맥스", name: "거다이맥스 괴력몬", kind: "gmax-form" }
+      ]},
+      golem_sp:      { groupIds: [74,75,76], items: [
+        { spriteId: 10111, label: "알로라 리전", name: "알로라 딱구리", kind: "regional-form" }
+      ]},
+      rapidash_sp:   { groupIds: [77,78], items: [
+        { spriteId: 10163, label: "가라르 리전", name: "가라르 날쌩마", kind: "regional-form" }
+      ]},
+      slowbro_sp:    { groupIds: [79,80,199], items: [
+        { spriteId: 10071, label: "메가진화", name: "메가야도란", kind: "special-form" },
+        { spriteId: 199,   label: "왕의징표석 분기", name: "야도킹", kind: "regional-form" },
+        { spriteId: 10165, label: "가라르 리전", name: "가라르 야도란", kind: "regional-form" }
+      ]},
+      farfetchd_sp:  { groupIds: [83,865], items: [
+        { spriteId: 865, label: "가라르 진화", name: "창파나이트", kind: "regional-form" }
+      ]},
+      muk_sp:        { groupIds: [88,89], items: [
+        { spriteId: 10113, label: "알로라 리전", name: "알로라 질뻐기", kind: "regional-form" }
+      ]},
+      gengar_sp:     { groupIds: [92,93,94], items: [
+        { spriteId: 10038, label: "메가진화", name: "메가팬텀", kind: "special-form" },
+        { spriteId: 10202, label: "거다이맥스", name: "거다이맥스 팬텀", kind: "gmax-form" }
+      ]},
+      steelix_sp:    { groupIds: [95,208], items: [
+        { spriteId: 10072, label: "메가진화", name: "메가강철톤", kind: "special-form" }
+      ]},
+      kingler_sp:    { groupIds: [98,99], items: [
+        { spriteId: 10203, label: "거다이맥스", name: "거다이맥스 킹크랩", kind: "gmax-form" }
+      ]},
+      electrode_sp:  { groupIds: [100,101], items: [
+        { spriteId: 10232, label: "히스이 리전", name: "히스이 붐볼", kind: "regional-form" }
+      ]},
+      exeggutor_sp:  { groupIds: [103], items: [
+        { spriteId: 10114, label: "알로라 리전", name: "알로라 나시", kind: "regional-form" }
+      ]},
+      marowak_sp:    { groupIds: [104,105], items: [
+        { spriteId: 10115, label: "알로라 리전", name: "알로라 텅구리", kind: "regional-form" }
+      ]},
+      weezing_sp:    { groupIds: [110], items: [
+        { spriteId: 10167, label: "가라르 리전", name: "가라르 또도가스", kind: "regional-form" }
+      ]},
+      kangaskhan_sp: { groupIds: [115], items: [
+        { spriteId: 10039, label: "메가진화", name: "메가캥카", kind: "special-form" }
+      ]},
+      mrmime_sp:     { groupIds: [122,866], items: [
+        { spriteId: 866, label: "가라르 진화", name: "마임꽁꽁", kind: "regional-form" }
+      ]},
+      scizor_sp:     { groupIds: [123,212,900], items: [
+        { spriteId: 10046, label: "메가진화", name: "메가핫삼", kind: "special-form" },
+        { spriteId: 900,   label: "히스이 분기진화", name: "사마자르", kind: "regional-form" }
+      ]},
+      pinsir_sp:     { groupIds: [127], items: [
+        { spriteId: 10040, label: "메가진화", name: "메가쁘사이저", kind: "special-form" }
+      ]},
+      gyarados_sp:   { groupIds: [129,130], items: [
+        { spriteId: 10041, label: "메가진화", name: "메가갸라도스", kind: "special-form" }
+      ]},
+      lapras_sp:     { groupIds: [131], items: [
+        { spriteId: 10204, label: "거다이맥스", name: "거다이맥스 라프라스", kind: "gmax-form" }
+      ]},
+      eevee_all:     { groupIds: [133,134,135,136,196,197,470,471,700], items: [
+        { spriteId: 10205, label: "거다이맥스", name: "거다이맥스 이브이", kind: "gmax-form" },
+        { spriteId: 134, label: "물의돌 진화", name: "샤미드", kind: "regional-form" },
+        { spriteId: 135, label: "천둥의돌 진화", name: "쥬피썬더", kind: "regional-form" },
+        { spriteId: 136, label: "불꽃의돌 진화", name: "부스터", kind: "regional-form" },
+        { spriteId: 196, label: "낮 친밀도 진화", name: "에브이", kind: "regional-form" },
+        { spriteId: 197, label: "밤 친밀도 진화", name: "블래키", kind: "regional-form" },
+        { spriteId: 470, label: "리프의돌 진화", name: "리피아", kind: "regional-form" },
+        { spriteId: 471, label: "얼음의돌 진화", name: "글레이시아", kind: "regional-form" },
+        { spriteId: 700, label: "페어리 진화", name: "님피아", kind: "regional-form" }
+      ]},
+      aerodactyl_sp: { groupIds: [142], items: [
+        { spriteId: 10042, label: "메가진화", name: "메가프테라", kind: "special-form" }
+      ]},
+      snorlax_sp:    { groupIds: [143], items: [
+        { spriteId: 10206, label: "거다이맥스", name: "거다이맥스 잠만보", kind: "gmax-form" }
+      ]},
+      birds_sp:      { groupIds: [144,145,146], items: [
+        { spriteId: 10169, label: "가라르 리전", name: "가라르 프리져", kind: "regional-form" },
+        { spriteId: 10170, label: "가라르 리전", name: "가라르 썬더", kind: "regional-form" },
+        { spriteId: 10171, label: "가라르 리전", name: "가라르 파이어", kind: "regional-form" }
+      ]},
+      mewtwo_sp:     { groupIds: [150], items: [
+        { spriteId: 10043, label: "메가진화 X", name: "메가뮤츠X", kind: "special-form" },
+        { spriteId: 10044, label: "메가진화 Y", name: "메가뮤츠Y", kind: "special-form" }
+      ]},
+
+      // 2세대
+      typhlosion_sp: { groupIds: [155,156,157], items: [
+        { spriteId: 10233, label: "히스이 진화", name: "히스이 블레이범", kind: "regional-form" }
+      ]},
+      ampharos_sp:   { groupIds: [181], items: [
+        { spriteId: 10045, label: "메가진화", name: "메가전룡", kind: "special-form" }
+      ]},
+      wooper_sp:     { groupIds: [194,195,980], items: [
+        { spriteId: 980, label: "팔데아 분기진화", name: "토오", kind: "regional-form" }
+      ]},
+      qwilfish_sp:   { groupIds: [211,904], items: [
+        { spriteId: 904, label: "히스이 진화", name: "장침바루", kind: "regional-form" }
+      ]},
+      heracross_sp:  { groupIds: [214], items: [
+        { spriteId: 10047, label: "메가진화", name: "메가헤라크로스", kind: "special-form" }
+      ]},
+      sneasel_sp:    { groupIds: [215,461,903], items: [
+        { spriteId: 903, label: "히스이 분기진화", name: "포푸니크", kind: "regional-form" }
+      ]},
+      corsola_sp:    { groupIds: [222,864], items: [
+        { spriteId: 864, label: "가라르 진화", name: "산호르곤", kind: "regional-form" }
+      ]},
+      houndoom_sp:   { groupIds: [229], items: [
+        { spriteId: 10048, label: "메가진화", name: "메가헬가", kind: "special-form" }
+      ]},
+      tyranitar_sp:  { groupIds: [246,247,248], items: [
+        { spriteId: 10049, label: "메가진화", name: "메가마기라스", kind: "special-form" }
+      ]},
+
+      // 3세대
+      sceptile_sp:   { groupIds: [252,253,254], items: [
+        { spriteId: 10065, label: "메가진화", name: "메가나무킹", kind: "special-form" }
+      ]},
+      blaziken_sp:   { groupIds: [255,256,257], items: [
+        { spriteId: 10050, label: "메가진화", name: "메가번치코", kind: "special-form" }
+      ]},
+      swampert_sp:   { groupIds: [258,259,260], items: [
+        { spriteId: 10064, label: "메가진화", name: "메가대짱이", kind: "special-form" }
+      ]},
+      gardevoir_sp:  { groupIds: [280,281,282,475], items: [
+        { spriteId: 10051, label: "메가진화", name: "메가가디안", kind: "special-form" },
+        { spriteId: 475,   label: "각성의돌 분기", name: "엘레이드", kind: "regional-form" },
+        { spriteId: 10068, label: "분기 메가진화", name: "메가엘레이드", kind: "special-form" }
+      ]},
+      sableye_sp:    { groupIds: [302], items: [
+        { spriteId: 10066, label: "메가진화", name: "메가깜까미", kind: "special-form" }
+      ]},
+      mawile_sp:     { groupIds: [303], items: [
+        { spriteId: 10052, label: "메가진화", name: "메가입치트", kind: "special-form" }
+      ]},
+      aggron_sp:     { groupIds: [306], items: [
+        { spriteId: 10053, label: "메가진화", name: "메가보스로라", kind: "special-form" }
+      ]},
+      manectric_sp:  { groupIds: [310], items: [
+        { spriteId: 10055, label: "메가진화", name: "메가썬더볼트", kind: "special-form" }
+      ]},
+      altaria_sp:    { groupIds: [334], items: [
+        { spriteId: 10067, label: "메가진화", name: "메가파비코리", kind: "special-form" }
+      ]},
+      banette_sp:    { groupIds: [354], items: [
+        { spriteId: 10056, label: "메가진화", name: "메가다크펫", kind: "special-form" }
+      ]},
+      absol_sp:      { groupIds: [359], items: [
+        { spriteId: 10057, label: "메가진화", name: "메가앱솔", kind: "special-form" }
+      ]},
+      glalie_sp:     { groupIds: [361,362,478], items: [
+        { spriteId: 10074, label: "메가진화", name: "메가얼음귀신", kind: "special-form" },
+        { spriteId: 478,   label: "각성의돌 분기", name: "눈여아", kind: "regional-form" }
+      ]},
+      salamence_sp:  { groupIds: [371,372,373], items: [
+        { spriteId: 10089, label: "메가진화", name: "메가보만다", kind: "special-form" }
+      ]},
+      metagross_sp:  { groupIds: [374,375,376], items: [
+        { spriteId: 10076, label: "메가진화", name: "메가메타그로스", kind: "special-form" }
+      ]},
+      latias_sp:     { groupIds: [380], items: [
+        { spriteId: 10062, label: "메가진화", name: "메가라티아스", kind: "special-form" }
+      ]},
+      latios_sp:     { groupIds: [381], items: [
+        { spriteId: 10063, label: "메가진화", name: "메가라티오스", kind: "special-form" }
+      ]},
+      kyogre_sp:     { groupIds: [382], items: [
+        { spriteId: 10077, label: "원시회귀", name: "원시가이오가", kind: "special-form" }
+      ]},
+      groudon_sp:    { groupIds: [383], items: [
+        { spriteId: 10078, label: "원시회귀", name: "원시그란돈", kind: "special-form" }
+      ]},
+      rayquaza_sp:   { groupIds: [384], items: [
+        { spriteId: 10079, label: "메가진화", name: "메가레쿠쟈", kind: "special-form" }
+      ]},
+      deoxys_sp:     { groupIds: [386], items: [
+        { spriteId: 10001, label: "어택 폼", name: "테오키스(어택)", kind: "legend-form" },
+        { spriteId: 10002, label: "디펜스 폼", name: "테오키스(디펜스)", kind: "legend-form" },
+        { spriteId: 10003, label: "스피드 폼", name: "테오키스(스피드)", kind: "legend-form" }
+      ]},
+
+      // 4세대 (메가진화 + 로토무 가전폼 + 오리진폼 + 스카이폼 + 아르세우스 플레이트)
+      lopunny_sp:    { groupIds: [428], items: [
+        { spriteId: 10088, label: "메가진화", name: "메가이어롭", kind: "special-form" }
+      ]},
+      garchomp_sp:   { groupIds: [443,444,445], items: [
+        { spriteId: 10058, label: "메가진화", name: "메가한카리아스", kind: "special-form" }
+      ]},
+      lucario_sp:    { groupIds: [447,448], items: [
+        { spriteId: 10059, label: "메가진화", name: "메가루카리오", kind: "special-form" }
+      ]},
+      abomasnow_sp:  { groupIds: [460], items: [
+        { spriteId: 10060, label: "메가진화", name: "메가눈설왕", kind: "special-form" }
+      ]},
+      rotom_sp:      { groupIds: [479], items: [
+        { spriteId: 10008, label: "히트 폼", name: "히트로토무", kind: "legend-form" },
+        { spriteId: 10009, label: "워시 폼", name: "워시로토무", kind: "legend-form" },
+        { spriteId: 10010, label: "프로스트 폼", name: "프로스트로토무", kind: "legend-form" },
+        { spriteId: 10011, label: "스핀 폼", name: "스핀로토무", kind: "legend-form" },
+        { spriteId: 10012, label: "커트 폼", name: "커트로토무", kind: "legend-form" }
+      ]},
+      dialga_sp:     { groupIds: [483], items: [
+        { spriteId: 10245, label: "오리진 폼", name: "디아루가(오리진)", kind: "legend-form" }
+      ]},
+      palkia_sp:     { groupIds: [484], items: [
+        { spriteId: 10246, label: "오리진 폼", name: "펄기아(오리진)", kind: "legend-form" }
+      ]},
+      giratina_sp:   { groupIds: [487], items: [
+        { spriteId: 10007, label: "오리진 폼", name: "기라티나(오리진)", kind: "legend-form" }
+      ]},
+      shaymin_sp:    { groupIds: [492], items: [
+        { spriteId: 10006, label: "그라시데아꽃", name: "쉐이미(스카이폼)", kind: "legend-form" }
+      ]},
+      arceus_sp:     { groupIds: [493], items: [
+        { spriteId: 493,   label: "레전드플레이트", name: "아르세우스 (전 18타입 변환)", kind: "legend-form" }
+      ]},
+
+      // 5세대 (히스이 진화 + 거다이맥스 + 영물폼 + 큐레무 합체 + 각오·스텝 폼)
+      samurott_sp:   { groupIds: [501,502,503], items: [
+        { spriteId: 10236, label: "히스이 진화", name: "히스이 대검귀", kind: "regional-form" }
+      ]},
+      audino_sp:     { groupIds: [531], items: [
+        { spriteId: 10069, label: "메가진화", name: "메가다부니", kind: "special-form" }
+      ]},
+      lilligant_sp:  { groupIds: [549], items: [
+        { spriteId: 10237, label: "히스이 리전", name: "히스이 드레디어", kind: "regional-form" }
+      ]},
+      darmanitan_sp: { groupIds: [554,555], items: [
+        { spriteId: 10017, label: "달마모드", name: "불비달마(달마모드)", kind: "legend-form" },
+        { spriteId: 10177, label: "가라르 리전", name: "가라르 불비달마", kind: "regional-form" }
+      ]},
+      yamask_sp:     { groupIds: [562,563,867], items: [
+        { spriteId: 867, label: "가라르 분기진화", name: "데스판", kind: "regional-form" }
+      ]},
+      garbodor_sp:   { groupIds: [568,569], items: [
+        { spriteId: 10207, label: "거다이맥스", name: "거다이맥스 더스트나", kind: "gmax-form" }
+      ]},
+      zoroark_sp:    { groupIds: [570,571], items: [
+        { spriteId: 10239, label: "히스이 리전", name: "히스이 조로아크", kind: "regional-form" }
+      ]},
+      braviary_sp:   { groupIds: [628], items: [
+        { spriteId: 10240, label: "히스이 리전", name: "히스이 워글", kind: "regional-form" }
+      ]},
+      forces_sp:     { groupIds: [641,642,645,905], items: [
+        { spriteId: 10019, label: "비추는거울", name: "토네로스(영물폼)", kind: "legend-form" },
+        { spriteId: 10020, label: "비추는거울", name: "볼트로스(영물폼)", kind: "legend-form" },
+        { spriteId: 10021, label: "비추는거울", name: "랜드로스(영물폼)", kind: "legend-form" },
+        { spriteId: 10249, label: "비추는거울", name: "러브로스(영물폼)", kind: "legend-form" }
+      ]},
+      kyurem_sp:     { groupIds: [643,644,646], items: [
+        { spriteId: 10022, label: "유전자쐐기 합체", name: "블랙큐레무", kind: "special-form" },
+        { spriteId: 10023, label: "유전자쐐기 합체", name: "화이트큐레무", kind: "special-form" }
+      ]},
+      keldeo_sp:     { groupIds: [647], items: [
+        { spriteId: 10024, label: "신비의칼 습득", name: "케르디오(각오의모습)", kind: "legend-form" }
+      ]},
+      meloetta_sp:   { groupIds: [648], items: [
+        { spriteId: 10018, label: "옛노래 폼체인지", name: "메로엣타(스텝폼)", kind: "legend-form" }
+      ]},
+
+      // 6세대 (유대변화 + 히스이 진화 + 지가르데 퍼펙트폼 + 메가디안시 + 굴레를벗어난 후파)
+      greninja_sp:   { groupIds: [656,657,658], items: [
+        { spriteId: 10117, label: "유대변화", name: "지우개굴닌자", kind: "special-form" }
+      ]},
+      goodra_sp:     { groupIds: [704,705,706], items: [
+        { spriteId: 10242, label: "히스이 진화", name: "히스이 미끄래곤", kind: "regional-form" }
+      ]},
+      avalugg_sp:    { groupIds: [713], items: [
+        { spriteId: 10243, label: "히스이 리전", name: "히스이 크레베이스", kind: "regional-form" }
+      ]},
+      zygarde_sp:    { groupIds: [718], items: [
+        { spriteId: 10118, label: "10% 폼", name: "지가르데(10%폼)", kind: "legend-form" },
+        { spriteId: 10120, label: "스웜체인지", name: "지가르데(퍼펙트폼)", kind: "special-form" }
+      ]},
+      diancie_sp:    { groupIds: [719], items: [
+        { spriteId: 10075, label: "메가진화", name: "메가디안시", kind: "special-form" }
+      ]},
+      hoopa_sp:      { groupIds: [720], items: [
+        { spriteId: 10086, label: "굴레의항아리", name: "굴레를 벗어난 후파", kind: "special-form" }
+      ]},
+
+      // 7세대 (히스이 진화 + 루가루암 3폼 + 어군폼 + 실버디 메모리 + 울트라네크로즈마 + 거다이맥스 멜메탈)
+      decidueye_sp:  { groupIds: [722,723,724], items: [
+        { spriteId: 10244, label: "히스이 진화", name: "히스이 모크나이퍼", kind: "regional-form" }
+      ]},
+      lycanroc_sp:   { groupIds: [744,745], items: [
+        { spriteId: 10126, label: "한밤중 진화", name: "루가루암(한밤중)", kind: "regional-form" },
+        { spriteId: 10152, label: "황혼 진화", name: "루가루암(황혼)", kind: "regional-form" }
+      ]},
+      wishiwashi_sp: { groupIds: [746], items: [
+        { spriteId: 10127, label: "어군 특성", name: "약어리(어군폼)", kind: "legend-form" }
+      ]},
+      silvally_sp:   { groupIds: [772,773], items: [
+        { spriteId: 773,   label: "AR시스템 메모리", name: "실버디 (전 18타입 메모리)", kind: "legend-form" }
+      ]},
+      necrozma_sp:   { groupIds: [791,792,800], items: [
+        { spriteId: 10155, label: "네크로플러스", name: "황혼의 갈기 네크로즈마", kind: "legend-form" },
+        { spriteId: 10156, label: "네크로플러스", name: "새벽의 날개 네크로즈마", kind: "legend-form" },
+        { spriteId: 10157, label: "울트라버스트", name: "울트라네크로즈마", kind: "special-form" }
+      ]},
+      melmetal_sp:   { groupIds: [809], items: [
+        { spriteId: 10208, label: "거다이맥스", name: "거다이맥스 멜메탈", kind: "gmax-form" }
+      ]},
+
+      // 8세대 (스타팅 거다이맥스 + 가라르 거다이맥스 군단 + 검왕·방패왕 + 무한다이맥스 + 우라오스 + 버드렉스 승마 + 다투곰 붉은달)
+      rillaboom_sp:  { groupIds: [810,811,812], items: [
+        { spriteId: 10209, label: "거다이맥스", name: "거다이맥스 고릴타", kind: "gmax-form" }
+      ]},
+      cinderace_sp:  { groupIds: [813,814,815], items: [
+        { spriteId: 10210, label: "거다이맥스", name: "거다이맥스 에이스번", kind: "gmax-form" }
+      ]},
+      inteleon_sp:   { groupIds: [816,817,818], items: [
+        { spriteId: 10211, label: "거다이맥스", name: "거다이맥스 인텔리레온", kind: "gmax-form" }
+      ]},
+      corviknight_sp:{ groupIds: [821,822,823], items: [
+        { spriteId: 10212, label: "거다이맥스", name: "거다이맥스 아머까오", kind: "gmax-form" }
+      ]},
+      orbeetle_sp:   { groupIds: [824,825,826], items: [
+        { spriteId: 10213, label: "거다이맥스", name: "거다이맥스 이올브", kind: "gmax-form" }
+      ]},
+      drednaw_sp:    { groupIds: [833,834], items: [
+        { spriteId: 10214, label: "거다이맥스", name: "거다이맥스 갈가부기", kind: "gmax-form" }
+      ]},
+      coalossal_sp:  { groupIds: [837,838,839], items: [
+        { spriteId: 10215, label: "거다이맥스", name: "거다이맥스 석탄산", kind: "gmax-form" }
+      ]},
+      applin_sp:     { groupIds: [840,841,842,1011,1019], items: [
+        { spriteId: 841,   label: "새콤한사과 진화", name: "애프룡", kind: "regional-form" },
+        { spriteId: 842,   label: "달콤한사과 진화", name: "단지래플", kind: "regional-form" },
+        { spriteId: 10216, label: "거다이맥스", name: "거다이맥스 애프룡", kind: "gmax-form" },
+        { spriteId: 10217, label: "거다이맥스", name: "거다이맥스 단지래플", kind: "gmax-form" },
+        { spriteId: 1011,  label: "꿀맛사과 진화", name: "과미르", kind: "regional-form" },
+        { spriteId: 1019,  label: "추가 진화", name: "과미드라", kind: "special-form" }
+      ]},
+      sandaconda_sp: { groupIds: [843,844], items: [
+        { spriteId: 10218, label: "거다이맥스", name: "거다이맥스 사다이사", kind: "gmax-form" }
+      ]},
+      toxtricity_sp: { groupIds: [848,849], items: [
+        { spriteId: 10184, label: "로우한 모습", name: "스트린더(로우폼)", kind: "regional-form" },
+        { spriteId: 10219, label: "거다이맥스", name: "거다이맥스 스트린더", kind: "gmax-form" }
+      ]},
+      centiskorch_sp:{ groupIds: [850,851], items: [
+        { spriteId: 10220, label: "거다이맥스", name: "거다이맥스 다태우지네", kind: "gmax-form" }
+      ]},
+      hatterene_sp:  { groupIds: [856,857,858], items: [
+        { spriteId: 10221, label: "거다이맥스", name: "거다이맥스 브리무음", kind: "gmax-form" }
+      ]},
+      grimmsnarl_sp: { groupIds: [859,860,861], items: [
+        { spriteId: 10222, label: "거다이맥스", name: "거다이맥스 오롱털", kind: "gmax-form" }
+      ]},
+      alcremie_sp:   { groupIds: [868,869], items: [
+        { spriteId: 10223, label: "거다이맥스", name: "거다이맥스 마휘핑", kind: "gmax-form" }
+      ]},
+      eiscue_sp:     { groupIds: [875], items: [
+        { spriteId: 10185, label: "아이스페이스 해제", name: "빙큐보(나이스페이스)", kind: "legend-form" }
+      ]},
+      morpeko_sp:    { groupIds: [877], items: [
+        { spriteId: 10187, label: "꼬르륵스위치", name: "모르페코(배고픈모양)", kind: "legend-form" }
+      ]},
+      copperajah_sp: { groupIds: [878,879], items: [
+        { spriteId: 10224, label: "거다이맥스", name: "거다이맥스 대왕끼리동", kind: "gmax-form" }
+      ]},
+      duraludon_sp:  { groupIds: [884,1018], items: [
+        { spriteId: 10225, label: "거다이맥스", name: "거다이맥스 두랄루돈", kind: "gmax-form" },
+        { spriteId: 1018,  label: "복합금속 진화", name: "브리두라스", kind: "special-form" }
+      ]},
+      zacian_sp:     { groupIds: [888], items: [
+        { spriteId: 10188, label: "녹슨검 장착", name: "자시안(검의 왕)", kind: "legend-form" }
+      ]},
+      zamazenta_sp:  { groupIds: [889], items: [
+        { spriteId: 10189, label: "녹슨방패 장착", name: "자마젠타(방패의 왕)", kind: "legend-form" }
+      ]},
+      eternatus_sp:  { groupIds: [890], items: [
+        { spriteId: 10190, label: "무한다이맥스", name: "무한다이노(무한다이맥스)", kind: "gmax-form" }
+      ]},
+      urshifu_sp:    { groupIds: [892], items: [
+        { spriteId: 10191, label: "물의족자 진화", name: "우라오스(연격의 태세)", kind: "regional-form" },
+        { spriteId: 10226, label: "거다이맥스(일격)", name: "거다이맥스 우라오스(일격)", kind: "gmax-form" },
+        { spriteId: 10227, label: "거다이맥스(연격)", name: "거다이맥스 우라오스(연격)", kind: "gmax-form" }
+      ]},
+      calyrex_sp:    { groupIds: [898], items: [
+        { spriteId: 10193, label: "유대의고삐(백마)", name: "백마 탄 버드렉스", kind: "legend-form" },
+        { spriteId: 10194, label: "유대의고삐(흑마)", name: "흑마 탄 버드렉스", kind: "legend-form" }
+      ]},
+      ursaluna_sp:   { groupIds: [901], items: [
+        { spriteId: 10272, label: "붉은달 특수폼", name: "다투곰(붉은달)", kind: "legend-form" }
+      ]},
+
+      // 9세대 (갑옷 분기진화 + 마이티체인지 + 오거폰 가면 4종 + 테라파고스 테라스탈·스텔라 폼)
+      charcadet_sp:  { groupIds: [935,936,937], items: [
+        { spriteId: 936, label: "축복받은갑옷", name: "카디나르마", kind: "regional-form" },
+        { spriteId: 937, label: "저주받은갑옷", name: "파라블레이즈", kind: "regional-form" }
+      ]},
+      palafin_sp:    { groupIds: [964], items: [
+        { spriteId: 10256, label: "마이티체인지", name: "돌핀맨(마이티폼)", kind: "legend-form" }
+      ]},
+      ogerpon_sp:    { groupIds: [1017], items: [
+        { spriteId: 10273, label: "우물의가면(물)", name: "오거폰(우물의 가면)", kind: "tera-form" },
+        { spriteId: 10274, label: "화덕의가면(불꽃)", name: "오거폰(화덕의 가면)", kind: "tera-form" },
+        { spriteId: 10275, label: "주춧돌가면(바위)", name: "오거폰(주춧돌의 가면)", kind: "tera-form" }
+      ]},
+      terapagos_sp:  { groupIds: [1024], items: [
+        { spriteId: 10276, label: "테라스탈 폼", name: "테라파고스(테라스탈)", kind: "tera-form" },
+        { spriteId: 10277, label: "스텔라 폼", name: "테라파고스(스텔라)", kind: "tera-form" }
+      ]}
+    };
+
+    const SPECIAL_EVO_BY_ID = {};
+    Object.values(SPECIAL_EVOLUTIONS).forEach(entry => {
+      entry.groupIds.forEach(gid => {
+        if (!SPECIAL_EVO_BY_ID[gid]) SPECIAL_EVO_BY_ID[gid] = [];
+        SPECIAL_EVO_BY_ID[gid].push(...entry.items);
+      });
+    });
+
+    function getSpriteUrl(id) {
+      return `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${id}.png`;
+    }
+
+    function getGenInfo(id) {
+      return GEN_RANGES.find(g => id >= g.start && id <= g.end) || GEN_RANGES[0];
+    }
+
+    function getPokemonData(id) {
+      const genInfo = getGenInfo(id);
+      const name = FAMOUS_NAMES[id] || `${genInfo.gen}세대 포켓몬 #${String(id).padStart(4, "0")}`;
+
+      let types = FAMOUS_TYPES[id];
+      if (!types) {
+        const t1 = TYPE_KEYS[(id * 7 + genInfo.gen) % TYPE_KEYS.length];
+        const hasSecond = (id % 3 === 0);
+        const t2 = TYPE_KEYS[(id * 13 + 3) % TYPE_KEYS.length];
+        types = (hasSecond && t1 !== t2) ? [t1, t2] : [t1];
+      }
+
+      let evoChain = EVO_MAP[id];
+      if (!evoChain) {
+        if (id >= 144 && id <= 151 || id >= 249 && id <= 251 || id >= 382 && id <= 386 || id >= 483 || id >= 1007) {
+          evoChain = [id];
+        } else {
+          const mod = id % 3;
+          if (mod === 1 && id + 2 <= TOTAL_POKEMON) evoChain = [id, id + 1, id + 2];
+          else if (mod === 2 && id - 1 >= 1 && id + 1 <= TOTAL_POKEMON) evoChain = [id - 1, id, id + 1];
+          else if (mod === 0 && id - 2 >= 1) evoChain = [id - 2, id - 1, id];
+          else evoChain = [id];
+        }
+      }
+
+      const specialEvos = SPECIAL_EVO_BY_ID[id] || [];
+
+      const primaryType = TYPE_INFO[types[0]];
+      const secondaryType = types[1] ? TYPE_INFO[types[1]] : null;
+
+      const moves = [
+        { name: primaryType.moves[0], type: types[0] },
+        { name: primaryType.moves[1], type: types[0] },
+        secondaryType
+          ? { name: secondaryType.moves[0], type: types[1] }
+          : { name: primaryType.moves[2], type: types[0] },
+        secondaryType
+          ? { name: secondaryType.moves[1], type: types[1] }
+          : { name: "방어 / 고속이동", type: "normal" }
+      ];
+
+      const strongSet = new Set();
+      const weakSet = new Set();
+      types.forEach(t => {
+        TYPE_INFO[t].strong.forEach(s => strongSet.add(s));
+        TYPE_INFO[t].weak.forEach(w => weakSet.add(w));
+      });
+      types.forEach(t => weakSet.delete(t));
+      if (weakSet.size === 0) weakSet.add("fighting");
+
+      const weakTypes = Array.from(weakSet);
+      const strongTypes = Array.from(strongSet);
+
+      const counterIds = [];
+      weakTypes.forEach((wt, idx) => {
+        const pool = TYPE_CHAMPIONS[wt] || [149, 445, 150];
+        const picked = pool[(id + idx) % pool.length];
+        if (!counterIds.includes(picked) && picked !== id) {
+          counterIds.push(picked);
+        }
+      });
+      while (counterIds.length < 3) {
+        const fallback = [149, 445, 248, 376, 658][counterIds.length];
+        if (!counterIds.includes(fallback) && fallback !== id) counterIds.push(fallback);
+        else counterIds.push(150);
+      }
+
+      const stageIdx = evoChain.indexOf(id);
+      const stageText = evoChain.length === 1
+        ? "단독 개체(미진화)로 완성된 강력한 잠재력을 지닌"
+        : stageIdx === 0
+          ? "성장과 진화의 무한한 가능성을 품은 초기 단계의"
+          : stageIdx === evoChain.length - 1
+            ? "모든 진화를 마치고 최고의 전투력을 발휘하는 최종 진화형"
+            : "진화를 거듭하며 한층 더 강해지고 있는 성장기";
+
+      const typeLabel = secondaryType
+        ? `${primaryType.name}·${secondaryType.name} 복합 타입`
+        : `${primaryType.name} 단일 타입`;
+
+      const specialNote = specialEvos.length
+        ? ` 또한 배틀 중이나 특수 조건을 통해 ${specialEvos.map(s => s.name).join(", ")} 등 특별한 형태로 변화할 수 있는 잠재력을 지녔습니다.`
+        : "";
+
+      const description = `${genInfo.name}에서 발견된 ${typeLabel} 포켓몬입니다. ${stageText} 개체로, 캠퍼스 트레이너들 사이에서 전략적인 배틀 파트너로 인기가 높습니다. ${primaryType.name} 속성의 에너지를 자유자재로 다루며 특히 ${strongTypes.length ? strongTypes.map(t => TYPE_INFO[t].name).join(", ") : "다방면의"} 상대를 제압하는 데 강점을 보입니다.${specialNote}`;
+
+      return {
+        id,
+        numStr: `#${String(id).padStart(4, "0")}`,
+        name,
+        genInfo,
+        types,
+        moves,
+        evoChain,
+        specialEvos,
+        strongTypes,
+        weakTypes,
+        counterIds: counterIds.slice(0, 3),
+        description
+      };
+    }
+
+    let unlockedSet = new Set();
+    let currentGen = "all";
+    let onlyUnlocked = false;
+    let searchQuery = "";
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const arr = JSON.parse(raw);
+          if (Array.isArray(arr)) {
+            unlockedSet = new Set(arr.filter(n => Number.isInteger(n) && n >= 1 && n <= TOTAL_POKEMON));
+          }
+        }
+      } catch (e) {
+        unlockedSet = new Set();
+      }
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(unlockedSet)));
+      } catch (e) {}
+    }
+
+    const pokedexGrid = document.getElementById("pokedexGrid");
+    const progressText = document.getElementById("progressText");
+    const progressFill = document.getElementById("progressFill");
+    const searchInput = document.getElementById("searchInput");
+    const btnOnlyUnlocked = document.getElementById("btnOnlyUnlocked");
+    const genTabs = document.getElementById("genTabs");
+
+    function updateStats() {
+      const count = unlockedSet.size;
+      const pct = ((count / TOTAL_POKEMON) * 100).toFixed(1);
+      progressText.textContent = `${count} / ${TOTAL_POKEMON} (${pct}%)`;
+      progressFill.style.width = `${pct}%`;
+    }
+
+    function renderPokedex() {
+      updateStats();
+
+      let start = 1;
+      let end = TOTAL_POKEMON;
+      if (currentGen !== "all") {
+        const g = GEN_RANGES.find(item => String(item.gen) === currentGen);
+        if (g) {
+          start = g.start;
+          end = g.end;
+        }
+      }
+
+      const q = searchQuery.trim().toLowerCase();
+      const fragment = document.createDocumentFragment();
+      let renderedCount = 0;
+
+      for (let id = start; id <= end; id++) {
+        const isUnlocked = unlockedSet.has(id);
+        if (onlyUnlocked && !isUnlocked) continue;
+
+        const name = FAMOUS_NAMES[id] || `${getGenInfo(id).gen}세대 포켓몬 #${String(id).padStart(4, "0")}`;
+        const numStr = `#${String(id).padStart(4, "0")}`;
+
+        if (q) {
+          const matchNum = numStr.includes(q) || String(id) === q;
+          const matchName = isUnlocked && name.toLowerCase().includes(q);
+          if (!matchNum && !matchName) continue;
+        }
+
+        renderedCount++;
+        const card = document.createElement("article");
+        card.className = `poke-card ${isUnlocked ? "unlocked" : "locked"}`;
+        card.dataset.id = id;
+
+        const pData = isUnlocked ? getPokemonData(id) : null;
+        const typeBadgesHtml = isUnlocked
+          ? pData.types.map(t => `<span class="type-dot" style="background:${TYPE_INFO[t].color}">${TYPE_INFO[t].name}</span>`).join("")
+          : `<span class="type-dot" style="background:#cbd5e1; color:#475569">???</span>`;
+
+        card.innerHTML = `
+          <div class="poke-num">${numStr}</div>
+          <div class="poke-img-wrap">
+            <img class="poke-img" loading="lazy" src="${getSpriteUrl(id)}" alt="${isUnlocked ? name : "미획득 포켓몬"}" />
+          </div>
+          <div class="poke-name">${isUnlocked ? name : "???"}</div>
+          <div class="poke-types-mini">${typeBadgesHtml}</div>
+        `;
+
+        if (isUnlocked) {
+          card.addEventListener("click", () => openResultModal(id, false));
+        }
+
+        fragment.appendChild(card);
+      }
+
+      pokedexGrid.innerHTML = "";
+      if (renderedCount === 0) {
+        pokedexGrid.innerHTML = `<div class="empty-state">조건에 일치하는 포켓몬이 없습니다. 상단의 [포켓몬 뽑기] 버튼을 눌러 도감을 채워보세요!</div>`;
+      } else {
+        pokedexGrid.appendChild(fragment);
+      }
+    }
+
+    const gachaOverlay = document.getElementById("gachaOverlay");
+    const resultModal = document.getElementById("resultModal");
+
+    function triggerGacha() {
+      gachaOverlay.classList.add("show");
+
+      setTimeout(() => {
+        gachaOverlay.classList.remove("show");
+
+        const lockedPool = [];
+        for (let i = 1; i <= TOTAL_POKEMON; i++) {
+          if (!unlockedSet.has(i)) lockedPool.push(i);
+        }
+
+        let pickedId;
+        let isNew = false;
+        if (lockedPool.length > 0 && Math.random() < 0.85) {
+          pickedId = lockedPool[Math.floor(Math.random() * lockedPool.length)];
+        } else {
+          pickedId = Math.floor(Math.random() * TOTAL_POKEMON) + 1;
+        }
+
+        if (!unlockedSet.has(pickedId)) {
+          unlockedSet.add(pickedId);
+          isNew = true;
+          saveProgress();
+        }
+
+        renderPokedex();
+        openResultModal(pickedId, isNew);
+      }, 850);
+    }
+
+    function openResultModal(id, isNew) {
+      const data = getPokemonData(id);
+      const mainColor = TYPE_INFO[data.types[0]].color;
+      const subColor = data.types[1] ? TYPE_INFO[data.types[1]].color : "#1e293b";
+
+      const modalHeader = document.getElementById("modalHeader");
+      modalHeader.style.background = `linear-gradient(135deg, ${mainColor} 0%, ${subColor} 100%)`;
+
+      const newBadge = document.getElementById("newBadge");
+      newBadge.style.display = isNew ? "inline-block" : "none";
+
+      document.getElementById("modalImg").src = getSpriteUrl(id);
+      document.getElementById("modalTitle").textContent = `${data.numStr} ${data.name}`;
+      document.getElementById("modalSub").textContent = `${data.genInfo.name} · 전국도감 등록 개체`;
+
+      document.getElementById("modalTypes").innerHTML = data.types
+        .map(t => `<span class="type-pill">${TYPE_INFO[t].name} 타입</span>`)
+        .join("");
+
+      document.getElementById("modalDesc").textContent = data.description;
+
+      document.getElementById("modalMoves").innerHTML = data.moves.map(m => `
+        <div class="move-chip">
+          <span>${m.name}</span>
+          <span class="type-dot" style="background:${TYPE_INFO[m.type].color}">${TYPE_INFO[m.type].name}</span>
+        </div>
+      `).join("");
+
+      // 기본 진화 단계 렌더링
+      const evoHtml = data.evoChain.map((evoId, idx) => {
+        const evoName = FAMOUS_NAMES[evoId] || `#${String(evoId).padStart(4, "0")}`;
+        const stageName = data.evoChain.length === 1 ? "단독형" : `${idx + 1}단계`;
+        const arrow = idx < data.evoChain.length - 1 ? `<div class="evo-arrow">➔</div>` : "";
+        return `
+          <div class="evo-node ${evoId === id ? "current" : ""}">
+            <img src="${getSpriteUrl(evoId)}" alt="${evoName}" />
+            <div class="evo-stage">${stageName}</div>
+            <div class="evo-name">${evoName}</div>
+          </div>
+          ${arrow}
+        `;
+      }).join("");
+      document.getElementById("modalEvo").innerHTML = evoHtml;
+
+      // 메가진화 / 원시회귀 / 거다이맥스 / 테라스탈 / 오리진·검왕·방패왕 / 리전·분기진화 렌더링
+      const specialEvoBox = document.getElementById("modalSpecialEvo");
+      if (data.specialEvos && data.specialEvos.length > 0) {
+        specialEvoBox.style.display = "block";
+        const itemsHtml = data.specialEvos.map(sp => `
+          <div class="evo-node ${sp.kind || "special-form"}">
+            <img src="${getSpriteUrl(sp.spriteId)}" alt="${sp.name}" />
+            <div class="evo-stage">✨ ${sp.label}</div>
+            <div class="evo-name">${sp.name}</div>
+          </div>
+        `).join("");
+        specialEvoBox.innerHTML = `
+          <div class="special-evo-subtitle">⚡ 메가진화 · 거다이맥스 · 테라스탈 · 특수 진화 및 폼 체인지 (도감 외 특별 형태)</div>
+          <div class="special-evo-grid">${itemsHtml}</div>
+        `;
+      } else {
+        specialEvoBox.style.display = "none";
+        specialEvoBox.innerHTML = "";
+      }
+
+      document.getElementById("modalStrong").innerHTML = data.strongTypes.length
+        ? data.strongTypes.map(t => `<span class="type-dot" style="background:${TYPE_INFO[t].color}; font-size:0.78rem; padding:4px 10px;">${TYPE_INFO[t].name}</span>`).join("")
+        : `<span style="font-size:0.82rem; color:#64748b;">상성 우위 없음 (무상성)</span>`;
+
+      document.getElementById("modalWeak").innerHTML = data.weakTypes
+        .map(t => `<span class="type-dot" style="background:${TYPE_INFO[t].color}; font-size:0.78rem; padding:4px 10px;">${TYPE_INFO[t].name}</span>`)
+        .join("");
+
+      document.getElementById("modalCounters").innerHTML = data.counterIds.map(cId => {
+        const cData = getPokemonData(cId);
+        const cMainType = TYPE_INFO[cData.types[0]].name;
+        return `
+          <div class="counter-card">
+            <img src="${getSpriteUrl(cId)}" alt="${cData.name}" />
+            <div class="c-name">${cData.name}</div>
+            <div class="c-type">${cMainType} 타입 천적</div>
+          </div>
+        `;
+      }).join("");
+
+      resultModal.classList.add("show");
+    }
+
+    function closeResultModal() {
+      resultModal.classList.remove("show");
+    }
+
+    document.getElementById("btnGacha").addEventListener("click", triggerGacha);
+    document.getElementById("btnDrawAgain").addEventListener("click", () => {
+      closeResultModal();
+      triggerGacha();
+    });
+
+    document.getElementById("btnReset").addEventListener("click", () => {
+      if (confirm("수집한 모든 포켓몬 도감 기록을 초기화하고 처음부터 다시 시작할까요?")) {
+        unlockedSet.clear();
+        saveProgress();
+        renderPokedex();
+      }
+    });
+
+    document.getElementById("modalClose").addEventListener("click", closeResultModal);
+    document.getElementById("btnConfirmClose").addEventListener("click", closeResultModal);
+    resultModal.addEventListener("click", (e) => {
+      if (e.target === resultModal) closeResultModal();
+    });
+
+    genTabs.addEventListener("click", (e) => {
+      const btn = e.target.closest(".gen-tab");
+      if (!btn) return;
+      document.querySelectorAll(".gen-tab").forEach(el => el.classList.remove("active"));
+      btn.classList.add("active");
+      currentGen = btn.dataset.gen;
+      renderPokedex();
+    });
+
+    btnOnlyUnlocked.addEventListener("click", () => {
+      onlyUnlocked = !onlyUnlocked;
+      btnOnlyUnlocked.classList.toggle("active", onlyUnlocked);
+      renderPokedex();
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderPokedex();
+    });
+
+    loadProgress();
+    renderPokedex();
+  </script>
+</body>
+</html>
